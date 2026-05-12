@@ -1,6 +1,8 @@
 package com.ec25745.digitalid.app;
 
 import com.ec25745.digitalid.model.IdentityStatus;
+import com.ec25745.digitalid.model.Organisation;
+import com.ec25745.digitalid.model.OrganisationType;
 import com.ec25745.digitalid.repository.DigitalIdRepository;
 import com.ec25745.digitalid.service.IdentityManagementService;
 
@@ -13,12 +15,13 @@ public class Main {
         IdentityManagementService service =
                 new IdentityManagementService(repository);
 
-        service.createDigitalId("ID001", "Audrey Lee");
+        Organisation centralAuthority =
+                new Organisation("Home Office", OrganisationType.CENTRAL_AUTHORITY);
 
-        service.updateStatus("ID001", IdentityStatus.SUSPENDED);
+        service.createDigitalId(centralAuthority, "ID001", "Audrey Lee");
 
-        System.out.println(
-                repository.findById("ID001").getStatus()
-        );
+        service.updateStatus(centralAuthority, "ID001", IdentityStatus.SUSPENDED);
+
+        System.out.println(repository.findById("ID001").getStatus());
     }
 }
