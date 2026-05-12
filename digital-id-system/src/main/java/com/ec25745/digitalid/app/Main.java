@@ -7,6 +7,7 @@ import com.ec25745.digitalid.repository.DigitalIdRepository;
 import com.ec25745.digitalid.service.IdentityManagementService;
 import com.ec25745.digitalid.service.VerificationService;
 import com.ec25745.digitalid.strategy.BankVerificationStrategy;
+import com.ec25745.digitalid.strategy.DrivingLicenceVerificationStrategy;
 
 public class Main {
 
@@ -29,6 +30,8 @@ public class Main {
                 "Audrey Lee"
         );
 
+        repository.findById("ID001").setDrivingRestricted(true);
+
         service.updateStatus(
                 centralAuthority,
                 "ID001",
@@ -47,9 +50,21 @@ public class Main {
                         "ID001",
                         new BankVerificationStrategy()
                 );
-
+        
+        boolean drivingResult =
+            verificationService.verify(
+                "ID001",
+                new DrivingLicenceVerificationStrategy()
+                );
+        
         System.out.println(
                 "Bank verification result: " + bankResult
         );
+        
+        System.out.println(
+                "Driving licence verification result: " + drivingResult
+        );
+
+        
     }
 }
