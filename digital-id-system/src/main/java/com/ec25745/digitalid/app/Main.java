@@ -30,12 +30,12 @@ public class Main {
                 "Audrey Lee"
         );
 
-        repository.findById("ID001").setDrivingRestricted(true);
+        repository.findById("ID001").setDrivingRestricted(false);
 
         service.updateStatus(
                 centralAuthority,
                 "ID001",
-                IdentityStatus.SUSPENDED
+                IdentityStatus.ACTIVE
         );
 
         System.out.println(
@@ -52,19 +52,18 @@ public class Main {
                 );
         
         boolean drivingResult =
-            verificationService.verify(
-                "ID001",
-                new DrivingLicenceVerificationStrategy()
+                verificationService.verify(
+                        "ID001",
+                        new DrivingLicenceVerificationStrategy()
                 );
         
         System.out.println(
                 "Bank verification result: " + bankResult
         );
-        
+
         System.out.println(
                 "Driving licence verification result: " + drivingResult
         );
-
         
     }
 }
