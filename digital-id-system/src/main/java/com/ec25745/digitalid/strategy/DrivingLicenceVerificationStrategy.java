@@ -7,7 +7,7 @@ public class DrivingLicenceVerificationStrategy implements VerificationStrategy 
 
     @Override
     public boolean verify(DigitalId digitalId) {
-
-        return digitalId.getStatus() == IdentityStatus.ACTIVE;
+        return digitalId.getStatus() == IdentityStatus.ACTIVE
+                && !digitalId.isDrivingRestricted();
     }
 }
