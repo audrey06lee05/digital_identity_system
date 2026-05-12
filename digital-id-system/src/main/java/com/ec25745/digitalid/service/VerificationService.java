@@ -1,6 +1,7 @@
 package com.ec25745.digitalid.service;
 
 import com.ec25745.digitalid.model.DigitalId;
+import com.ec25745.digitalid.model.IdentityStatus;
 import com.ec25745.digitalid.repository.DigitalIdRepository;
 import com.ec25745.digitalid.strategy.VerificationStrategy;
 
@@ -17,6 +18,10 @@ public class VerificationService {
 
         if (digitalId == null) {
             return false;
+        }
+
+        if (digitalId.getStatus() == IdentityStatus.REVOKED) {
+            throw new IllegalArgumentException("Digital ID is revoked");
         }
 
         return strategy.verify(digitalId);

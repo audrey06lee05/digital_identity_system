@@ -36,6 +36,10 @@ public class IdentityManagementService {
             throw new IllegalArgumentException("Digital ID not found");
         }
 
+        if (digitalId.getStatus() == IdentityStatus.REVOKED) {
+            throw new IllegalArgumentException("Revoked Digital IDs cannot be updated");
+        }
+
         digitalId.setStatus(newStatus);
     }
 
