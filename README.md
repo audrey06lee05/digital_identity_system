@@ -47,7 +47,8 @@ digital-id-system/src/main/java/com/ec25745/digitalid/
 │   ├── DigitalId.java                     - core identity model
 │   ├── IdentityStatus.java                - ACTIVE, SUSPENDED, REVOKED
 │   ├── Organisation.java                  - represents a participating organisation
-│   └── OrganisationType.java              - enum of organisation types
+│   ├── OrganisationType.java              - enum of organisation types
+│   └── UserRole.java                      - enum of user roles (ADMIN, ORGANISATION_USER)
 ├── repository/
 │   └── DigitalIdRepository.java           - in-memory identity store
 ├── service/
@@ -71,29 +72,30 @@ digital-id-system/src/main/java/com/ec25745/digitalid/
 The system follows a layered architecture. Each layer has a single responsibility and depends only on the layers below it.
 
 ```
-┌─────────────────────────────────────────┐
-│             Presentation Layer          │
-│                  Main.java              │
-└────────────────────┬────────────────────┘
-                     │
-┌────────────────────▼────────────────────┐
-│               Service Layer             │
-│  IdentityManagementService              │
-│  VerificationService                    │
-└──────────┬─────────────────┬────────────┘
-           │                 │
-┌──────────▼──────┐  ┌───────▼─────────────┐
-│  Domain Layer   │  │   Strategy Layer    │
-│  DigitalId      │  │  BankStrategy       │
-│  Organisation   │  │  TaxStrategy        │
-│  IdentityStatus │  │  DrivingStrategy    │
-└──────────┬──────┘  │  ImmigrationStrategy│
-           │         │  EmployerStrategy   │
-           │         └──────────┬──────────┘
-┌──────────▼────────────────────▼──────────┐
-│             Repository Layer             │
-│           DigitalIdRepository            │
-└──────────────────────────────────────────┘
+┌──────────────────────────────────────────────┐
+│               Presentation Layer             │
+│                   Main.java                  │
+└──────────────────────┬───────────────────────┘
+                       │
+┌──────────────────────▼───────────────────────┐
+│                 Service Layer                │
+│  IdentityManagementService                   │
+│  VerificationService                         │
+└────────────┬──────────────────────┬──────────┘
+             │                      │
+┌────────────▼──────────┐  ┌────────▼─────────────────┐
+│  Model Layer          │  │  Strategy Layer          │
+│  DigitalId            │  │  BankStrategy            │
+│  Organisation         │  │  TaxStrategy             │
+│  IdentityStatus       │  │  DrivingStrategy         │
+│  OrganisationType     │  │  ImmigrationStrategy     │
+│  UserRole             │  │  EmployerStrategy        │
+└────────────┬──────────┘  └────────┬─────────────────┘
+             │                      │
+┌────────────▼──────────────────────▼──────────┐
+│               Repository Layer               │
+│             DigitalIdRepository              │
+└──────────────────────────────────────────────┘
 ```
 
 - **Presentation Layer** — handles console input/output and menu navigation. Contains no business logic.
