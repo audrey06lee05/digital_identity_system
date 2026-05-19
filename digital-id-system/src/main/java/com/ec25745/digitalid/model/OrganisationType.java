@@ -5,5 +5,6 @@ public enum OrganisationType {
     BANK,
     TAX_AUTHORITY,
     DRIVING_AUTHORITY,
+    IMMIGRATION_AUTHORITY,
     EMPLOYER
 }

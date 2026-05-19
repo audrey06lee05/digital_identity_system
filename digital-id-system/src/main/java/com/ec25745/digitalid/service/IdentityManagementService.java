@@ -24,6 +24,7 @@ public class IdentityManagementService {
 
         DigitalId digitalId = new DigitalId(id, fullName);
         repository.save(digitalId);
+        System.out.println("[AUDIT] Identity created: " + id + " (" + fullName + ") by " + organisation.getOrganisationName());
         return digitalId;
     }
 
@@ -41,6 +42,33 @@ public class IdentityManagementService {
         }
 
         digitalId.setStatus(newStatus);
+        System.out.println("[AUDIT] Status updated: " + id + " → " + newStatus + " by " + organisation.getOrganisationName());
+    }
+
+    public void setDrivingRestriction(Organisation organisation, String id, boolean restricted) {
+        checkCentralAuthority(organisation);
+
+        DigitalId digitalId = repository.findById(id);
+
+        if (digitalId == null) {
+            throw new IllegalArgumentException("Digital ID not found");
+        }
+
+        digitalId.setDrivingRestricted(restricted);
+        System.out.println("[AUDIT] Driving restriction " + (restricted ? "set" : "removed") + ": " + id + " by " + organisation.getOrganisationName());
+    }
+
+    public void setImmigrationRestriction(Organisation organisation, String id, boolean restricted) {
+        checkCentralAuthority(organisation);
+
+        DigitalId digitalId = repository.findById(id);
+
+        if (digitalId == null) {
+            throw new IllegalArgumentException("Digital ID not found");
+        }
+
+        digitalId.setImmigrationRestricted(restricted);
+        System.out.println("[AUDIT] Immigration restriction " + (restricted ? "set" : "removed") + ": " + id + " by " + organisation.getOrganisationName());
     }
 
     private void checkCentralAuthority(Organisation organisation) {

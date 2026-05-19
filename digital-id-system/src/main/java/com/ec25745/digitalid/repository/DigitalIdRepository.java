@@ -1,5 +1,6 @@
 package com.ec25745.digitalid.repository;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,5 +20,9 @@ public class DigitalIdRepository {
 
     public boolean existsById(String id) {
         return digitalIds.containsKey(id);
+    }
+
+    public Collection<DigitalId> findAll() {
+        return digitalIds.values();
     }
 }

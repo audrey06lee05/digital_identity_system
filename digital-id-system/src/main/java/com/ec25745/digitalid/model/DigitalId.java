@@ -6,6 +6,8 @@ public class DigitalId {
     private String fullName;
     private IdentityStatus status;
     private boolean drivingRestricted;
+    private boolean immigrationRestricted;
+    private boolean hasSuspensionHistory;
 
     public DigitalId(String id, String fullName) {
         this.id = id;
@@ -26,13 +28,29 @@ public class DigitalId {
     }
 
     public void setStatus(IdentityStatus status) {
+        if (status == IdentityStatus.SUSPENDED) {
+            this.hasSuspensionHistory = true;
+        }
         this.status = status;
     }
+
     public boolean isDrivingRestricted() {
         return drivingRestricted;
     }
-    
+
     public void setDrivingRestricted(boolean drivingRestricted) {
         this.drivingRestricted = drivingRestricted;
+    }
+
+    public boolean isImmigrationRestricted() {
+        return immigrationRestricted;
+    }
+
+    public void setImmigrationRestricted(boolean immigrationRestricted) {
+        this.immigrationRestricted = immigrationRestricted;
+    }
+
+    public boolean hasSuspensionHistory() {
+        return hasSuspensionHistory;
     }
 }

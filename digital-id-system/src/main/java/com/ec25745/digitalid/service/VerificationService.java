@@ -24,6 +24,8 @@ public class VerificationService {
             throw new IllegalArgumentException("Digital ID is revoked");
         }
 
-        return strategy.verify(digitalId);
+        boolean result = strategy.verify(digitalId);
+        System.out.println("[AUDIT] Verification: " + id + " via " + strategy.getClass().getSimpleName() + " → " + (result ? "APPROVED" : "DENIED"));
+        return result;
     }
 }
