@@ -154,7 +154,7 @@ public class Main {
                 return currentOrganisation;
 
             case 8:
-                listAllDigitalIds(repository);
+                listAllDigitalIds(repository, verificationService);
                 return currentOrganisation;
 
             case 9:
@@ -496,7 +496,7 @@ public class Main {
         System.out.println("Immigration restriction " + (restricted ? "set" : "removed") + ".");
     }
 
-    private static void listAllDigitalIds(DigitalIdRepository repository) {
+    private static void listAllDigitalIds(DigitalIdRepository repository, VerificationService verificationService) {
         Collection<com.ec25745.digitalid.model.DigitalId> all = repository.findAll();
 
         if (all.isEmpty()) {
@@ -504,22 +504,31 @@ public class Main {
             return;
         }
 
-        System.out.println("\n" + "-".repeat(89));
-        System.out.printf("%-10s %-20s %-12s %-10s %-15s %-16s%n",
-                "ID", "Full Name", "Status", "Driving", "Immigration", "Suspended History");
-        System.out.println("-".repeat(89));
+        BankVerificationStrategy bank = new BankVerificationStrategy();
+        EmployerVerificationStrategy employer = new EmployerVerificationStrategy();
+        DrivingLicenceVerificationStrategy driving = new DrivingLicenceVerificationStrategy();
+        TaxVerificationStrategy tax = new TaxVerificationStrategy();
+        ImmigrationVerificationStrategy immigration = new ImmigrationVerificationStrategy();
+
+        System.out.println("\n" + "-".repeat(113));
+        System.out.printf("%-10s %-20s %-12s %-14s %-6s %-10s %-9s %-6s %-12s%n",
+                "ID", "Full Name", "Status", "Susp. History", "Bank", "Employer", "Driving", "Tax", "Immigration");
+        System.out.println("-".repeat(113));
 
         for (com.ec25745.digitalid.model.DigitalId d : all) {
-            System.out.printf("%-10s %-20s %-12s %-10s %-15s %-16s%n",
+            System.out.printf("%-10s %-20s %-12s %-14s %-6s %-10s %-9s %-6s %-12s%n",
                     d.getId(),
                     d.getFullName(),
                     d.getStatus(),
-                    d.isDrivingRestricted() ? "RESTRICTED" : "OK",
-                    d.isImmigrationRestricted() ? "RESTRICTED" : "OK",
-                    d.hasSuspensionHistory() ? "YES" : "NO");
+                    d.hasSuspensionHistory() ? "YES" : "NO",
+                    bank.verify(d)        ? "PASS" : "FAIL",
+                    employer.verify(d)    ? "PASS" : "FAIL",
+                    driving.verify(d)     ? "PASS" : "FAIL",
+                    tax.verify(d)         ? "PASS" : "FAIL",
+                    immigration.verify(d) ? "PASS" : "FAIL");
         }
 
-        System.out.println("-".repeat(89));
+        System.out.println("-".repeat(113));
     }
 
     private static Organisation login(Scanner scanner) {
